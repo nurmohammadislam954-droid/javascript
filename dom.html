@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .note{
+        background-color:lightblue;
+        padding:10px;
+        margin:5px;
+        }
+        .add{
+            background-color:pink;
+            padding:10px;
+            margin:5px;
+        }
+    </style>
+</head>
+<body>
+    <textarea id="note-box"></textarea>
+
+<button id="btn-add-note">Add Note</button>
+
+<div id="notes-container">
+
+</div>
+<br>
+
+<input id="student-name" type="text">
+
+<button id="btn-add-student">Add Student</button>
+
+<div id="student-container">
+
+</div>
+
+<br>
+
+<input id="message-input" type="text">
+
+<button id="btn-send">Send</button>
+
+<div id="message-container">
+
+</div>
+<br>
+
+<textarea id="feedback-box"></textarea>
+
+<button id="btn-feedback">Post Feedback</button>
+
+<div id="feedback-container"></div>
+
+    <script>
+       document.getElementById('btn-add-note')
+       .addEventListener('click',function(event){
+        event.preventDefault();
+        const noteBox=document.getElementById('note-box');
+        const newBox=noteBox.value;
+        const notesContainer=document.getElementById('notes-container');
+        const createElement=document.createElement('div');
+        createElement.innerText=newBox;
+        createElement.classList.add('note');
+        notesContainer.appendChild(createElement);
+        noteBox.value='';
+       })
+
+       document.getElementById('btn-add-student')
+       .addEventListener('click',function(event){
+        const studentName=document.getElementById('student-name');
+        const newComment=studentName.value;
+        const studentContainer=document.getElementById('student-container');
+        const createElement=document.createElement('h3');
+        createElement.innerText=newComment;
+        createElement.classList.add('note');
+        studentContainer.appendChild(createElement);
+        studentName.value='';
+       })
+
+       document.getElementById('btn-send')
+       .addEventListener('click',function(event){
+        event.preventDefault();
+        const messageInput=document.getElementById('message-input');
+        const messageText=messageInput.value;
+        const messageContainer=document.getElementById('message-container');
+        const createElement=document.createElement('p');
+        createElement.innerText=messageText;
+       createElement.classList.add('add');
+        messageContainer.appendChild(createElement);
+        messageInput.value='';
+
+       })
+       document.getElementById('btn-feedback')
+       .addEventListener('click',function(event){
+        event.preventDefault();
+        const feedbackBox=document.getElementById('feedback-box');
+        const feedbackText=feedbackBox.value;
+        const feedbackContainer=document.getElementById('feedback-container');
+        const createComment=document.createElement('p');
+        createComment.innerText=feedbackText;
+        createComment.classList.add('add');
+        feedbackContainer.appendChild(createComment);
+        feedbackBox.value='';
+        feedbackBox.focus();
+       })
+    </script>
+<script src="dom.js"></script>
+    
+</body>
+</html>

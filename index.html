@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .comment{
+            background-color:lightcyan;
+            margin:10px;
+            padding:10px;
+            border-radius:10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>My awesome comment box</h1>
+    <section>
+        <h3>All comments here</h3>
+        <div id="comment-container">
+        <p class="comment">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, aut! Esse libero exercitationem non minus?</p>
+        <p class="comment">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloremque, dolores eligendi sequi quis velit vel obcaecati non totam culpa soluta.</p>
+        <p class="comment">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Iusto quas alias modi laboriosam sequi cupiditate.</p>
+        </div>
+    </section>
+    <form >
+        <textarea name=" " id="comment-text-box" cols="60" rows="5"> </textarea>
+        <br>
+        <button id="btn-post-comment">Post</button>
+    </form>
+    <br>
+
+    
+
+    <input id="task-input" type="text" placeholder="Enter task">
+   <button id="btn-add-task">Add Task</button>
+
+ <ul id="task-list">
+
+    <li>Rahim</li>
+    <li>Karim</li>
+    <li>Mokul</li>
+    <li>Alamgir</li>
+
+ </ul>
+
+    <script>
+
+        document.getElementById('btn-post-comment')
+        .addEventListener('click',function(even){
+            event.preventDefault();
+        const commentTextBox=document.getElementById('comment-text-box');
+        const newComment=commentTextBox.value;
+        const commentContainer=document.getElementById('comment-container');
+        const commentElement=document.createElement('p');
+        commentElement.innerText=newComment;
+        commentElement.classList.add('comment')
+        commentContainer.appendChild(commentElement);
+        commentTextBox.value=' '
+        })
+        
+     document.getElementById('btn-add-task')
+     .addEventListener('click',function(event){
+        event.preventDefault();
+        const taskInput = document.getElementById('task-input');
+        const newComment=taskInput.value;
+        const taskList=document.getElementById('task-list');
+        const createElement=document.createElement('li');
+        createElement.innerText=newComment;
+        taskList.appendChild(createElement);
+        taskInput.value='';
+        document.body.style.backgroundColor='pink';
+     })
+
+
+    </script>
+    <script src="don.js"> </script>
+    
+</body>
+</html>
